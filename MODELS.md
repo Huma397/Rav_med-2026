@@ -1,5 +1,5 @@
 # Models and revisions
-All models were loaded from the Hugging Face Hub. Exact revisions (git SHAs) were recorded for the models used in the Step 4 sensitivity analyses (`analysis/step4_method_hardening/baselines/step4_model_info.json`). For the remaining models, the main similarity encoder, the two generators and the judge, the revision was not recorded at run time and the table says so. Results from the 4-bit models may differ slightly with other library versions or hardware.
+All models were loaded from the Hugging Face Hub. Exact revisions (git SHAs) were recorded for the models used in the Step 4 sensitivity analyses (`analysis/step4_method_hardening/baselines/step4_model_info.json`). For the remaining models, the main similarity encoder, the two generators, the Qwen judge and the answer-support judge, the revision was not recorded at run time and the table says so. Results from the 4-bit models may differ slightly with other library versions or hardware.
 
 | Role | Model | Revision (git SHA) |
 |---|---|---|
@@ -13,7 +13,8 @@ All models were loaded from the Hugging Face Hub. Exact revisions (git SHAs) wer
 | Downstream generator 1 | Qwen2.5-7B-Instruct (4-bit NF4, greedy) | not recorded |
 | Downstream generator 2 | mistralai/Mistral-7B-Instruct-v0.3 (4-bit NF4, greedy) | not recorded |
 | Zero-shot LLM judge (Step 6) | Qwen2.5-7B-Instruct (4-bit NF4), P(Yes) from logits | not recorded |
+|Answer-support judge (Steps 1, 6b) |microsoft/deberta-large-mnli| not recorded |
 
-Both generators and the judge were run on a free Colab T4 with bitsandbytes 4-bit NF4 quantisation (`LOAD_4BIT = True`).
+The notebooks include a LOAD_4BIT switch; the reported runs of the two 7B generators and the Qwen judge used 4-bit NF4 on a free Colab T4.
 
-microsoft/deberta-large-mnli failed to run in half precision (overflow) and was excluded.
+microsoft/deberta-large-mnli was used in the downstream tests (Step 1 and Step 6b) as the judge for unsupported claims. It failed to run in half precision in the Step 4 sensitivity analysis (overflow) and is therefore not part of that analysis. Revision not recorded.
