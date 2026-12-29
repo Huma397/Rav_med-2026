@@ -43,12 +43,12 @@ print(sc.score(["Aspirin lowers reinfarction risk."], ["Aspirin did not reduce r
 5. Seeds: 42 for data construction and bootstrap unless stated; Step 8 folds use seed 2026.
 
 ## Known limitations of this release
-- Pinned model revisions were recorded only for the Step 4 models (`MODELS.md`); the Mistral revision was not recorded. The 4-bit results may differ slightly on other hardware or library versions.
-- Annotators were non-clinicians who had seen the results (annotator 2 is the author); the clinician review covers a small sample (see manuscript).
-- `step7_analyses.py` is not runnable from this repository alone (see above).
-- Notebook runs with `DRY_RUN = True` use fake models; their printed numbers are not results and none are in this repository.
-- HealthContradict and SciFact text is not redistributed.
-
+Pinned model revisions were recorded only for the Step 4 models (MODELS.md). For the main similarity encoder, both generators, the Qwen judge and the answer-support judge (microsoft/deberta-large-mnli), the revision was not recorded. The 4-bit results may differ slightly on other hardware or library versions.
+The notebooks include a LOAD_4BIT switch; the reported runs of the two 7B generators and the Qwen judge used 4-bit NF4 on a free Colab T4.
+Annotators were non-clinicians who had seen the results (annotator 2 is the first author, Huma Iqrar); the clinician review covers a small sample (see manuscript).
+step7_analyses.py is not runnable from this repository alone (see above).
+Notebook runs with DRY_RUN = True use fake models; their printed numbers are not results and none are in this repository.
+HealthContradict and SciFact text is not redistributed.
 ## Licence
 - Code: MIT (`LICENSE`).
 - Derived scores, tables and annotation records: CC BY 4.0 (see `LICENSE_DATA.md`), except that files derived from SciFact are limited to non-commercial research use (see below).
